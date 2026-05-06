@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RyM Books</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#020617;color:white}
+
+/* HEADER */
+header{
+  position:fixed;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+
+header h1{color:#facc15}
+
+/* NAV */
+nav a{
+  margin-left:25px;
+  text-decoration:none;
+  color:white;
+  font-size:1.1rem;
+  font-weight:500;
+  transition:0.3s;
+}
+
+nav a:hover{
+  color:#facc15;
+}
+
+/* CARRITO */
+.cart{
+  margin-left:20px;
+  cursor:pointer;
+  position:relative;
+}
+
+.cart span{
+  position:absolute;
+  top:-8px;
+  right:-10px;
+  background:#facc15;
+  color:black;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:50%;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  background:url('https://images.unsplash.com/photo-1512820790803-83ca734da794');
+  background-size:cover;
+  background-position:center;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  animation:fadeIn 1.5s ease;
+}
+
+.hero h2{font-size:3.5rem;margin-bottom:20px;}
+.hero p{margin-bottom:30px;color:#cbd5f5}
+
+.btn{
+  padding:14px 35px;
+  background:#facc15;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(250,204,21,0.7);
+}
+
+.btn:hover{transform:scale(1.08);}
+
+/* SECCIONES */
+.section{
+  padding:100px 60px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.6s;
+}
+
+.section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.section h2{
+  text-align:center;
+  margin-bottom:50px;
+  color:#facc15;
+}
+
+/* CARDS */
+.book{
+  background:#0f172a;
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.book:hover{transform:translateY(-10px)}
+
+.book img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+
+.book-info{padding:20px}
+
+.price{color:#facc15;margin:10px 0}
+
+.book button{
+  width:100%;
+  padding:10px;
+  border:none;
+  background:#facc15;
+  cursor:pointer;
+  border-radius:10px;
+}
+
+/* CARRUSEL */
+.carousel-container{
+  position:relative;
+  overflow:hidden;
+}
+
+.carousel{
+  display:flex;
+  gap:20px;
+  overflow:hidden;
+  scroll-behavior:smooth;
+}
+
+.carousel .book{
+  min-width:300px;
+}
+
+/* FLECHAS */
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:45px;
+  height:45px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#facc15;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  border-radius:50%;
+  box-shadow:0 0 15px rgba(250,204,21,0.7);
+  transition:0.3s;
+  z-index:10;
+}
+
+.arrow:hover{
+  transform:translateY(-50%) scale(1.1);
+}
+
+.left{left:10px;}
+.right{right:10px;}
+
+/* INFO */
+.info{
+  display:flex;
+  gap:50px;
+  padding:100px 60px;
+}
+
+.info-text, .info-img{
+  flex:1;
+  opacity:0;
+  transition:1s;
+}
+
+.info-text{transform:translateX(-100px);}
+.info-img{transform:translateX(100px);}
+
+.info.show .info-text,
+.info.show .info-img{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.info-text h2{
+  color:#facc15;
+  margin-bottom:20px;
+}
+
+.info-text p{
+  margin-bottom:15px;
+  color:#cbd5f5;
+}
+
+.info-img img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* FOOTER PRO */
+.footer{
+  background:#020617;
+  padding:60px 60px 20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+.footer-container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:40px;
+}
+
+.footer-section h2{
+  color:#facc15;
+  margin-bottom:15px;
+}
+
+.footer-section h3{
+  margin-bottom:15px;
+  color:#facc15;
+}
+
+.footer-section p,
+.footer-section a{
+  color:#cbd5f5;
+  text-decoration:none;
+  display:block;
+  margin-bottom:8px;
+  font-size:0.95rem;
+}
+
+.footer-section a:hover{
+  color:#facc15;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>RyM Books</h1>
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="/catalogo.html">Catálogo</a>
+    <a href="/ofertas.html">Ofertas</a>
+    <a href="#">Nosotros</a>
+  </nav>
+
+  <div class="cart">
+    🛒 <span id="contador">0</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h2>Explora mundos a través de los libros</h2>
+    <p>Encuentra los mejores títulos con estilo y rapidez</p>
+    <button class="btn">Comprar ahora</button>
+  </div>
+</section>
+
+<!-- DESTACADOS -->
+<section class="section">
+<h2>Libros Destacados</h2>
+
+<div class="carousel-container">
+<button class="arrow left" onclick="mover(-1)">❮</button>
+
+<div class="carousel" id="carousel">
+
+<div class="book"><img src="img/img1.jpg"><div class="book-info"><h3>Libro 1</h3><p class="price">S/ 50</p><button onclick="agregar()">Agregar</button></div></div>
+<div class="book"><img src="img/img2.jpg"><div class="book-info"><h3>Libro 2</h3><p class="price">S/ 45</p><button onclick="agregar()">Agregar</button></div></div>
+<div class="book"><img src="img/img3.jpg"><div class="book-info"><h3>Libro 3</h3><p class="price">S/ 60</p><button onclick="agregar()">Agregar</button></div></div>
+<div class="book"><img src="img/img4.jpg"><div class="book-info"><h3>Libro 4</h3><p class="price">S/ 70</p><button onclick="agregar()">Agregar</button></div></div>
+<div class="book"><img src="img/img5.png"><div class="book-info"><h3>Libro 5</h3><p class="price">S/ 55</p><button onclick="agregar()">Agregar</button></div></div>
+<div class="book"><img src="img/img6.jpg"><div class="book-info"><h3>Libro 6</h3><p class="price">S/ 40</p><button onclick="agregar()">Agregar</button></div></div>
+<div class="book"><img src="img/img7.jpg"><div class="book-info"><h3>Libro 7</h3><p class="price">S/ 65</p><button onclick="agregar()">Agregar</button></div></div>
+<div class="book"><img src="img/img8.png"><div class="book-info"><h3>Libro 8</h3><p class="price">S/ 48</p><button onclick="agregar()">Agregar</button></div></div>
+
+</div>
+
+<button class="arrow right" onclick="mover(1)">❯</button>
+</div>
+</section>
+
+<!-- INFO -->
+<section class="info">
+<div class="info-text">
+<h2>La importancia de los libros</h2>
+
+<p>Los libros han sido, a lo largo de la historia, una de las principales fuentes de conocimiento y desarrollo humano...</p>
+<p>Leer no solo ayuda a adquirir información...</p>
+<p>Además, los libros permiten conocer nuevas culturas...</p>
+<p>Fomentar el hábito de la lectura es clave...</p>
+</div>
+
+<div class="info-img">
+<img src="img/img-info.jpg">
+</div>
+</section>
+
+<!-- FOOTER PRO -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h2>RyM Books</h2>
+      <p>Tu tienda online de libros favorita. Descubre historias, aprende y crece con cada lectura.</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Enlaces</h3>
+      <a href="#">Inicio</a>
+      <a href="#">Catálogo</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Nosotros</a>
+    </div>
+
+    <div class="footer-section">
+      <h3>Contacto</h3>
+      <p>Email: contacto@rymbooks.com</p>
+      <p>Tel: +51 999 999 999</p>
+      <p>Perú</p>
+    </div>
+
+    <div class="footer-section">
+      <h3>Síguenos</h3>
+      <p>Facebook</p>
+      <p>Instagram</p>
+      <p>TikTok</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 RyM Books | Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<script>
+let contador = 0;
+
+function agregar(){
+  contador++;
+  document.getElementById("contador").innerText = contador;
+}
+
+function mover(direccion){
+  document.getElementById("carousel").scrollLeft += direccion * 300;
+}
+
+const elementos = document.querySelectorAll('.section, .info');
+
+window.addEventListener('scroll', ()=>{
+  elementos.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
